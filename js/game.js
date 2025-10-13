@@ -11,12 +11,16 @@ import SplashScene from './splashScene.js'
 import TitleScene from './titleScene.js'
 import GameScene from './gameScene.js'
 import UpgradeScene from './upgradeScene.js'
+import PhysicalUpgrades from './physicalUpgrades.js'
+import EnemyUpgrades from './enemyUpgrades.js'
 
 // create the new scenes
 const splashScene = new SplashScene()
 const titleScene = new TitleScene()
 const gameScene = new GameScene()
 const upgradeScene = new UpgradeScene();
+const physicalUpgrades = new PhysicalUpgrades()
+const enemyUpgrades = new EnemyUpgrades()
 
 /**
  * Start Phaser Game.
@@ -41,10 +45,11 @@ const config = {
 
 const game = new Phaser.Game(config);
 
-game.scene.start('splashScene');
 game.scene.add('splashScene', splashScene);
 game.scene.add('titleScene', titleScene);
 game.scene.add('gameScene', gameScene);
 game.scene.add('upgradeScene', upgradeScene);
+game.scene.add('physicalUpgrades', physicalUpgrades);
+game.scene.add('enemyUpgrades', enemyUpgrades);
 
 game.scene.start('splashScene');
