@@ -45,21 +45,7 @@ class GameScene extends Phaser.Scene {
   init(data) {
     this.cameras.main.setBackgroundColor('#494949ff')
   }
-
-  preload() {
-    this.load.image('game-scene-background', './assets/game-scene-background.png')
-    this.load.image('player', './assets/starting-player.png')
-    this.load.image('archer', './assets/archer.png')
-    this.load.image('arrow', './assets/arrow.png')
-    this.load.image('sword', './assets/sword.png');
-    this.load.image('better-sword', './assets/better-sword.png');
-    this.load.image('best-sword', './assets/best-sword.png');
-    this.load.image('archer_reload1', './assets/archer-assets/archer-reload-1.png');
-    this.load.image('archer_reload2', './assets/archer-assets/archer-reload-2.png');
-    this.load.image('archer_reload3', './assets/archer-assets/archer-reload-3.png');
-  }
-
-  createArcher() {
+      createArcher() {
     const archerXLocation = Math.floor(Math.random() * 1920) + 1;
     let archerXVelocity = Math.floor(Math.random() * 5) + 1;
     archerXVelocity *= Math.round(Math.random()) ? 1 : -1;
@@ -77,6 +63,19 @@ class GameScene extends Phaser.Scene {
     anArcher.reloadTimer = 0;
     anArcher.arrowCooldown = 0;
     this.archerGroup.push(anArcher);
+  }
+
+  preload() {
+    this.load.image('game-scene-background', './assets/game-scene-background.png')
+    this.load.image('player', './assets/starting-player.png')
+    this.load.image('archer', './assets/archer.png')
+    this.load.image('arrow', './assets/arrow.png')
+    this.load.image('sword', './assets/sword.png');
+    this.load.image('better-sword', './assets/better-sword.png');
+    this.load.image('best-sword', './assets/best-sword.png');
+    this.load.image('archer_reload1', './assets/archer-assets/archer-reload-1.png');
+    this.load.image('archer_reload2', './assets/archer-assets/archer-reload-2.png');
+    this.load.image('archer_reload3', './assets/archer-assets/archer-reload-3.png');
   }
 
   create(data) {

@@ -147,14 +147,7 @@ class PhysicalUpgrades extends Phaser.Scene {
     })
 
     this.input.keyboard.on('keydown-ESC', () => {
-      // Fix: Only switch if gameScene exists and is running
-      if (gameScene && gameScene.scene && gameScene.scene.isActive()) {
-        gameScene.resetOrbitingSwords();
-        this.scene.switch('gameScene');
-      } else {
-        // If gameScene is not active, use start instead of switch
-        this.scene.start('gameScene');
-      }
+      this.scene.switch('upgradeScene');
     });
   }
 
@@ -164,4 +157,3 @@ class PhysicalUpgrades extends Phaser.Scene {
 }
 
 export default PhysicalUpgrades
-
